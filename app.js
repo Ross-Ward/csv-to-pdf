@@ -33,7 +33,7 @@
     document.getElementById("rw-year").textContent = new Date().getFullYear();
     document.getElementById("csv").value = "Name,Role,Year\nRoss Ward,Founder,2026\n\"Doe, Jane\",Engineer,2025\nSam Lee,Designer,2024";
   }
-  function sel(id, opts, val) { const s = el("select", { id }); opts.forEach(([v, t]) => s.append(el("option", { value: v, selected: v === val ? "" : null }, t))); return s; }
+  function sel(id, opts, val) { const s = el("select", { id, "aria-label": "Page size" }); opts.forEach(([v, t]) => s.append(el("option", { value: v, selected: v === val ? "" : null }, t))); return s; }
 
   function build() {
     const rows = parseRows(document.getElementById("csv").value);
